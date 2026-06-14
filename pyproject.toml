@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omicsbridge"
+version = "0.1.0"
+description = "Format bridge for handing off pre-processed omics matrices from R pipelines (IdeaBio / StandardOmicAnalyses) to Python ML pipelines (MOFA+, DIABLO)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sebastian Birk" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+mofa = ["mofapy2>=0.7"]
+plot = ["matplotlib>=3.6", "seaborn>=0.12"]
+dev  = ["pytest>=7", "matplotlib>=3.6", "seaborn>=0.12"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
